@@ -20,17 +20,17 @@
     shellAliases = {
       # System Management
       logout = "gnome-session-quit --logout --no-prompt";
-      ns = "cd ~/dotfiles && git add . && cd main && sudo nixos-rebuild switch --flake .#Karan-Laptop && hyprctl reload";
+      ns = "cd ~/dotfiles && git add . && cd main && sudo nixos-rebuild switch --flake .#Karan2 && hyprctl reload";
       winset = ''
         cd ~/dotfiles/main && \
         git add . && \
-        sudo nixos-rebuild switch --flake .#Karan-Laptop && \
+        sudo nixos-rebuild switch --flake .#Karan2 && \
         sudo /run/current-system/specialisation/windows/bin/switch-to-configuration switch
       '';
       macset = ''
         cd ~/dotfiles/main && \
         git add . && \
-        sudo nixos-rebuild switch --flake .#Karan-Laptop && \
+        sudo nixos-rebuild switch --flake .#Karan2 && \
         sudo /run/current-system/specialisation/mac/bin/switch-to-configuration switch
       '';
       

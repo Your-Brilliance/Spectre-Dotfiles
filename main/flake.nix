@@ -6,9 +6,8 @@
 
     slippi = {
       url = "github:lytedev/slippi-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
-    
+
     home-manager = {
        url = "github:nix-community/home-manager";
        inputs.nixpkgs.follows = "nixpkgs";
@@ -18,7 +17,7 @@
   };
 
   outputs = { self, nixpkgs, home-manager, slippi, ... }@inputs: {
-    nixosConfigurations.Karan-Laptop = nixpkgs.lib.nixosSystem {
+    nixosConfigurations.Karan2 = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
       modules = [

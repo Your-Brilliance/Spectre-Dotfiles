@@ -1,12 +1,10 @@
 { config, pkgs, inputs, lib, ... }:
 
 {
-  imports =
-    [ 
-      ./hardware-configuration.nix   
-      ./bashrc.nix
-    ];
-
+  imports = [ 
+    ./hardware-configuration.nix   
+    ./bashrc.nix
+  ];
 
   #For my speakers
   hardware.enableAllFirmware = true;
@@ -64,7 +62,7 @@
     withUWSM = true;
   };
 
-  services.fprintd.enable = true; 
+  services.fprintd.enable = true;
 
   # Enable graphics and 32-bit support for Steam
   hardware.graphics = {
@@ -95,7 +93,7 @@
   #For my speakers
   boot.kernelParams = [ "snd_intel_dspcfg.dsp_driver=3" ];
 
-  networking.hostName = "Karan-Laptop"; 
+  networking.hostName = "Karan2"; 
 
   services.gnome.gnome-keyring.enable = true;
   
@@ -180,7 +178,7 @@
   users.users.karanxs = {
     isNormalUser = true;
     description = "Karan Shome";
-    extraGroups = [ "networkmanager" "wheel" "vmware" "video" "audio" ];
+    extraGroups = [ "networkmanager" "wheel" "vmware" "video" "audio" "input" ];
     packages = with pkgs; [
     ];
   };  
