@@ -4,7 +4,12 @@ map("n", "<leader>h", function()
   require("nvchad.term").toggle { pos = "sp", id = "htoggle" }
 end, { desc = "Terminal Toggle Horizontal" })
 
-map("t", "<leader>x", "<C-\\><C-n>:lua require('nvchad.term').toggle({pos='sp', id='htoggle'})<CR>", { desc = "Terminal Hide" })
+
+map("t", "<leader>x", function()
+  vim.cmd("stopinsert")
+  require("nvchad.term").toggle { pos = "sp", id = "htoggle" }
+end, { desc = "Terminal Hide" })
+
 
 -- Cycle through buffers (tabs)
 map("n", "<Tab>", "<cmd>bnext<CR>", { desc = "Buffer Next" })
