@@ -11,14 +11,14 @@
     home.packages = with pkgs; [
     # --- Desktop & Terminal Toys ---
     superfile joshuto wl-clipboard wl-clip-persist kitty foot alacritty
-    waybar hyprpaper hypridle hyprlock hyprshot hyprpicker swayosd avizo rofi fuzzel
-    wlogout pywal ripgrep fd quickshell bat fastfetch cava kdePackages.dolphin thunar
+    waybar hyprpaper hypridle hyprlock hyprshot hyprpicker hyprsunset swayosd avizo rofi fuzzel
+    wlogout pywal ripgrep fd quickshell bat fastfetch cava kdePackages.dolphin thunar cheese
  
     # --- Applications ---
     vivaldi inputs.zen-browser.packages.x86_64-linux.default fzf zoom-us
     btop htop powertop unimatrix tmatrix cmatrix zip unzip eza feh mpv
     pavucontrol pulsemixer onlyoffice-desktopeditors kooha pomodoro-gtk
-    anki thokr ttyper smassh mangohud protonup-qt
+    anki thokr ttyper smassh mangohud protonup-qt 
 
     # --- Development & Languages ---
     gcc gnumake nodejs prettier ghc cabal-install jdk21

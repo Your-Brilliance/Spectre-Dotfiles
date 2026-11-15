@@ -25,6 +25,8 @@
     };
   };
 
+  services.hyprpolkitagent.enable = true;
+
   programs.sioyek = {
     enable = true;
     bindings = {

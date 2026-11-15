@@ -5,7 +5,9 @@
     ./hardware-configuration.nix   
     ./bashrc.nix
   ];
-
+  
+  services.flatpak.enable = true;
+   
   #For my speakers
   hardware.enableAllFirmware = true;
 
@@ -53,7 +55,9 @@
 #  }];
 
 
-  security.pam.services.hyprlock = {};
+  security.pam.services.hyprlock = {
+    fprintAuth = false;
+  };
 
   programs.niri.enable = true;
 
@@ -62,7 +66,33 @@
     withUWSM = true;
   };
 
+  nixpkgs.overlays = [
+    (final: prev: {
+      libfprint = prev.libfprint.overrideAttrs (oldAttrs: {
+        src = pkgs.fetchFromGitHub {
+          owner = "vojtapl";
+          repo = "libfprint";
+          rev = "main";
+          hash = "sha256-CsXC5GboGN6O330o5d0TXrOTugA69UIm4/3tLK6QyAc=";
+        };
+        patches = [ ];
+      });
+
+      fprintd = prev.fprintd.overrideAttrs (oldAttrs: {
+        patches = (oldAttrs.patches or [ ]) ++ [
+          (pkgs.fetchpatch {
+            url = "https://raw.githubusercontent.com/vojtapl/synaTudorMiS/main/libfprint/fprintd-load-store-persistent-data-from-device.patch";
+            hash = "sha256-6WqjlioGvR15GHOuGHqo8Vg2qrwZKMPq/9+0VFAO8hw=";
+          })
+        ];
+      });
+    })
+  ];
+
   services.fprintd.enable = true;
+  security.pam.services.sudo.fprintAuth = true;
+  security.pam.services.login.fprintAuth = pkgs.lib.mkForce true;
+  
 
   # Enable graphics and 32-bit support for Steam
   hardware.graphics = {
@@ -112,21 +142,6 @@
   services.dbus.enable = true;
   services.dbus.implementation = "broker";
 
-  systemd = {
-  user.services.polkit-gnome-authentication-agent-1 = {
-    description = "polkit-gnome-authentication-agent-1";
-    wantedBy = [ "graphical-session.target" ];
-    wants = [ "graphical-session.target" ];
-    after = [ "graphical-session.target" ];
-    serviceConfig = {
-        Type = "simple";
-        ExecStart = "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1";
-        Restart = "on-failure";
-        RestartSec = 1;
-        TimeoutStopSec = 10;
-      };
-  };
-};
   
 
   hardware.bluetooth.enable = true;
